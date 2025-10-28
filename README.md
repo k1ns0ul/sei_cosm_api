@@ -1,4 +1,7 @@
-SEI (EVM)
+RPC_SEI=https://sei-m.rpc.n0ok.net:443
+RPC_COSMOS=https://cosmos-rpc.publicnode.com
+
+SEI
 1. Получить блок по номеру
 Endpoint: GET /evm/block/:height
 
