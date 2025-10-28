@@ -1,0 +1,16 @@
+WITH limited_txs AS (
+    SELECT block_height
+    FROM test_txs
+    ORDER BY block_height DESC
+    LIMIT $1
+)
+SELECT t.*
+FROM test_txs t
+WHERE t.block_height IN (SELECT DISTINCT block_height FROM limited_txs)
+ORDER BY t.block_height DESC;
+
+
+логика решения: да просто подзапросом выбираю первые 10 транз с сортом по block_height 
+получаю 9 транз блока 3 и  1 транзу блка 2 
+потом с помощью DISTINCT получаю уникальные номера блоков из этих 10 трок
+и потом возвращаю 9 и еще 4 транзы итого 13
